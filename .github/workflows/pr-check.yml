@@ -226,6 +226,12 @@ jobs:
         # an entry is scanned from, when a record is stale, and which fields of
         # a scanner response are kept (the ranking ones are deliberately not).
         run: node --test scripts/capabilities.test.mjs
+      # 本仓库未启用 Discussions，依赖它的定时工作流已删除（登记在 tools/ours.config.json 的 removePaths）。
+      # 这个测试保留：它验证 scripts/lib/adopt.mjs 的纯规则（无网络、无令牌），
+      # 手动备用工具 scripts/adopt-discussions.mjs 仍依赖该库。
+      # 本文件属 .github/workflows/**：自动同步时由 upstream-sync 的「Drop upstream workflow changes」
+      # 步骤还原成 HEAD 版本，因此自动路径不会覆盖这里的注释；若人工合并上游工作流改动
+      # （git checkout FETCH_HEAD -- .github/workflows），需留意保留本文件里的中文注释与新增步骤。
       - name: Discussion-adoption tests
         # Pure rules only, no token and no network: the shapes they encode were
         # read off the live repository (a hand-made thread, a thread the
