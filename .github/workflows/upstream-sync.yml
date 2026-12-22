@@ -84,7 +84,13 @@ jobs:
       - name: Self-checks
         run: |
           node scripts/generate-readme.mjs
-          for f in scripts/*.test.mjs; do node --test "$f"; done
+          # 显式清单，不用 glob：上游会持续新增断言其自身 build-site / locales 内部结构的测试
+          # （例如断言 build-site.mjs 里某个函数的形状），而这两个文件在本仓库是自有的
+          # （站点经过改造），结构必然不同。用 glob 会把“上游新增一个测试”变成“同步失败”。
+          # 上游新增的测试仍会同步进仓库，需要时再按需纳入此清单。
+          for f in scripts/added-dates.test.mjs scripts/capabilities.test.mjs scripts/adopt-discussions.test.mjs scripts/download-window.test.mjs scripts/probe-order.test.mjs scripts/probe-updates-graphql.test.mjs; do
+            node --test "$f"
+          done
           SKIP_PUBLISH_CHECKS=1 node scripts/build-site.mjs
       - name: Restore our READMEs before staging
         run: |
