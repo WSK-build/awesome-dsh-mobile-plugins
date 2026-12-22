@@ -71,19 +71,13 @@
       "file": "scripts/publish-catalog.mjs",
       "from": "const built = fs.readFileSync(BUILT)",
       "to": "if (!fs.existsSync(BUILT)) {\n  console.error(`缺少 ${BUILT}，无法发布。请先运行 \\`node scripts/build-site.mjs\\` 生成该文件。`)\n  process.exit(1)\n}\nconst built = fs.readFileSync(BUILT)"
-    },
-    {
-      "file": "package-lock.json",
-      "from": "https://registry.npmmirror.com/dsh-trust-check/-/dsh-trust-check-0.1.13.tgz",
-      "to": "https://registry.npmjs.org/dsh-trust-check/-/dsh-trust-check-0.1.13.tgz"
-    },
-    {
-      "file": "package-lock.json",
-      "from": "https://registry.npmmirror.com/js-yaml/-/js-yaml-4.3.2.tgz",
-      "to": "https://registry.npmjs.org/js-yaml/-/js-yaml-4.3.2.tgz"
     }
   ],
-  "_removePaths说明": "这些文件每次同步后都要删掉：上游有、但我们不要（自定义域名、字体、广告位、徽章与社交卡片等上游素材）。删了之后 git add -A 会把删除入账，正好抵消取件时把它们带进索引。",
+  "_hostRewrites说明": "按 URL host 做批量归一，替代对镜像地址的精确文本补丁：上游升级依赖时地址里的版本号会变，精确匹配必然 drift（已发生过：同步连续三周失败）。只匹配 host 前缀、替换全部出现、幂等；上游不再使用该 host 时什么都不做，不做 drift 检测。",
+  "hostRewrites": [
+    { "file": "package-lock.json", "from": "https://registry.npmmirror.com/", "to": "https://registry.npmjs.org/" }
+  ],
+  "_removePaths说明": "这些文件每次同步后都要删掉：上游有、但我们不要（自定义域名、字体、广告位、徽章与社交卡片等上游素材，以及依赖未启用的 Discussions 的工作流）。删了之后 git add -A 会把删除入账，正好抵消取件时把它们带进索引。",
   "_stripWorkflowSteps说明": "上游同步会把它的步骤带回来。这里登记的是『同步后一律删掉』的步骤——按 step 名整段删（含其上方紧邻的注释）。",
   "stripWorkflowSteps": [
     { "file": ".github/workflows/build-site.yml", "step": "publish the update notes to npm" }
@@ -99,7 +93,8 @@
     "site/assets/og-zh.png",
     "site/assets/badge.svg",
     "site/assets/banner-en.png",
-    "site/assets/banner-zh.png"
+    "site/assets/banner-zh.png",
+    ".github/workflows/adopt-discussions.yml"
   ],
   "_同步永不包含（含已删除项）": [
     "data/（上游的条目与探测数据）",

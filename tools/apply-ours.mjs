@@ -161,6 +161,30 @@ for (const item of CONFIG.replacements || []) {
   report.push(`文本补丁：${item.file}（源文本首行：${JSON.stringify(item.from.split('\n')[0])}）`)
 }
 
+// ── 2c) 按 URL host 批量归一：用于镜像源等"只关心主机、不关心具体路径"的替换 ──
+// 为什么不用 replacements：那是精确文本补丁，而上游每升一次依赖，地址里的版本号都会变，
+// 精确匹配必然 drift（已发生过：package-lock 的镜像地址随依赖升级而变，同步连续三周失败）。
+// 与 replacements 的区别：这里不做 drift 检测——host 是否出现取决于上游用不用镜像，
+// 不属于"上游改了我们应当跟随的文本"，找不到就静默跳过。
+// 约定：from / to 都是单行字符串；含换行时会原样写入，可能破坏目标文件的行尾。
+for (const item of CONFIG.hostRewrites || []) {
+  if (!item.from || !item.to) {
+    problems.push(`主机归一配置缺少 from 或 to：${item.file}`)
+    continue
+  }
+  if (/[\r\n]/.test(item.from) || /[\r\n]/.test(item.to)) {
+    problems.push(`主机归一配置的 from / to 含换行，只接受单行字符串：${item.file}`)
+    continue
+  }
+  const file = path.join(ROOT, item.file)
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) continue
+  const text = fs.readFileSync(file, 'utf8')
+  if (!text.includes(item.from)) continue
+  const count = text.split(item.from).length - 1
+  if (!CHECK) fs.writeFileSync(file, text.replaceAll(item.from, item.to))
+  report.push(`主机归一：${item.file}  ${item.from} → ${item.to}（${count} 处）`)
+}
+
 // ── 3) 删掉不该存在的文件（上游的自定义域名）──
 for (const target of CONFIG.removePaths) {
   const file = path.join(ROOT, target)
