@@ -33,6 +33,13 @@ if (process.argv.includes('--print-ours-owned')) {
   process.exit(0)
 }
 
+// 完全由我们维护的工作流：上游也有同名文件，但我们的版本经过改写（例如 README 重生成改为开 PR）。
+// 同步时从提交里剔除，也不计入「上游改动了这些工作流文件」的提醒。
+if (process.argv.includes('--print-ours-workflows')) {
+  console.log((CONFIG.oursWorkflows || []).join(' '))
+  process.exit(0)
+}
+
 const TEXT_EXT = new Set(['.mjs', '.js', '.json', '.yml', '.yaml', '.md', '.html', '.css', '.txt', '.svg'])
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'docs'])
 const problems = []

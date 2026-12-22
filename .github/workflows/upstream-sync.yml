@@ -138,6 +138,11 @@ jobs:
           # 都会被服务端拒收：refusing to allow a GitHub App to create or update workflow ...
           # without `workflows` permission。因此这些改动从本次提交里撤掉，只在 PR 正文里列出、
           # 由人工在本机合并——上游对 CI 的改动本来也该有人看一眼。
+          # 完全由我们维护的工作流（oursWorkflows）：从 HEAD 还原，且不计入提醒
+          ours="$(node tools/apply-ours.mjs --print-ours-workflows)"
+          for f in $ours; do
+            if git cat-file -e "HEAD:$f" 2>/dev/null; then git checkout HEAD -- "$f"; fi
+          done
           changed="$(git diff --cached --name-only -- .github/workflows)"
           if [ -z "$changed" ]; then exit 0; fi
           for f in $changed; do
