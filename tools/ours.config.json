@@ -116,5 +116,7 @@
     "tools/（我们自己的脚本与配置）",
     "THIRD_PARTY_NOTICES.md 等本地文档",
     "contributing.md / .gitignore / design-mocks（归我们所有，只在 oursOwned 里，不参与取件）"
-  ]
+  ],
+  "_repositoryOwner说明": "本仓库的账号名。上游用 github.repository_owner == 组织名 作为「定时任务只在自家仓库运行」的守卫；身份替换会把那个组织名换成仓库名，而 repository_owner 是账号名 → 条件恒假、定时任务全被跳过。apply-ours 会把该守卫的值改回这里配置的账号名。",
+  "repositoryOwner": "WSK-build"
 }

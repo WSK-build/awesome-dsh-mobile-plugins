@@ -119,6 +119,24 @@ for (const file of files) {
   }
 }
 
+// ── 1b) 仓库归属守卫的账号名 ──
+// 上游用 `github.repository_owner == '<它的组织>'` 让定时任务只在自家仓库运行。身份替换会把那个
+// 组织名换成我们的仓库名，而 github.repository_owner 是账号名（不是仓库名）→ 条件恒假 → 定时任务
+// 全部被跳过（已发生过：6 个定时工作流从合并上游新工作流起被跳过）。这里把该守卫的值统一改成
+// ours.config.json 里的 repositoryOwner；只动这一种表达式，不碰其它文本。
+const SELF_OWNER = CONFIG.repositoryOwner
+if (SELF_OWNER) {
+  const ownerGuard = /github\.repository_owner\s*==\s*(['"])[^'"]*\1/g
+  for (const file of files) {
+    const before = fs.readFileSync(file, 'utf8')
+    const after = before.replace(ownerGuard, `github.repository_owner == '${SELF_OWNER}'`)
+    if (after !== before) {
+      if (!CHECK) fs.writeFileSync(file, after)
+      report.push(`归属守卫：${rel(file)}  → ${SELF_OWNER}`)
+    }
+  }
+}
+
 // ── 2) 分类改名：逐处精确替换；目标已在就跳过，源也不在就报 drift ──
 const rename = CONFIG.categoryRename
 const categoryEdits = [
