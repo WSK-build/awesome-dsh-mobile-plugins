@@ -78,6 +78,7 @@ Grouped by category; every entry links to its own repository and shows its insta
 
 ### Models & Providers
 
+- [LvShu2009/dsh-magpie-forward#Magpie 转发](https://github.com/LvShu2009/dsh-magpie-forward) - Fixed 127.0.0.1:3425 entry that forwards to your own Magpie gateway, with a watchdog that restarts it when it stops answering.
 - [Mars-Sea/dsh-commandcode-provider](https://github.com/Mars-Sea/dsh-commandcode-provider) - Unofficial Command Code LLM provider: registers a `commandcode` route with a live model catalog and reasoning-effort support.
 - [V1ki/dsh-plugin-subscriptions](https://github.com/V1ki/dsh-plugin-subscriptions) - Use ChatGPT (Codex), Claude, and Grok subscriptions as DeepSeek Harness LLM providers, with Settings login, model catalogs, usage, plus image_generate, video_generate, and x_search tools.
 

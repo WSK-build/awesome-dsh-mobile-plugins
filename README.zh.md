@@ -73,6 +73,7 @@
 
 ### 🔌 模型与账号接入
 
+- [LvShu2009/dsh-magpie-forward#Magpie 转发](https://github.com/LvShu2009/dsh-magpie-forward) — 固定入口 127.0.0.1:3425 转发到自己的 Magpie 网关，带看门狗：网关没响应时自动重启。
 - [Mars-Sea/dsh-commandcode-provider](https://github.com/Mars-Sea/dsh-commandcode-provider) — 非官方 Command Code 模型接入插件：注册 `commandcode` 路由，带实时模型目录与推理强度支持。
 - [V1ki/dsh-plugin-subscriptions](https://github.com/V1ki/dsh-plugin-subscriptions) — 把 ChatGPT（Codex）、Claude、Grok 订阅当作 DeepSeek Harness 的 LLM 提供方：设置页登录、模型目录、用量展示，以及 image_generate、video_generate 与 x_search 工具。
 
