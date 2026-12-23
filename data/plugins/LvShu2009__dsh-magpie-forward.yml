@@ -1,0 +1,6 @@
+url: https://github.com/LvShu2009/dsh-magpie-forward
+name: LvShu2009/dsh-magpie-forward#Magpie 转发
+category: model
+description:
+  en: 'Fixed 127.0.0.1:3425 entry that forwards to your own Magpie gateway, with a watchdog that restarts it when it stops answering.'
+  zh: 固定入口 127.0.0.1:3425 转发到自己的 Magpie 网关，带看门狗：网关没响应时自动重启。
