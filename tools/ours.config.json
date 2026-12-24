@@ -81,6 +81,11 @@
       "file": ".github/workflows/pr-check.yml",
       "from": "      - name: A generated README row that lists nothing is not a submission",
       "to": "      - name: Description bleed scan (advisory)\n        # scripts/check-bleed.mjs 检测两个条目共享超过 40 字符的描述片段，用于\n        # 发现\"把 A 插件的描述复制到了 B 条目\"。--base 的语义是只扫描相对该 sha\n        # 变更的条目（git diff --name-only --diff-filter=d <sha>...HEAD --\n        # data/plugins）；该 diff 失败时脚本回退为全量扫描并继续。\n        #\n        # 只报告、不拦截是上游的既定设计：相似插件的描述本来就会相近，同作者的\n        # 多子包会被跳过。脚本无发现时 process.exit(0)，有发现时打印报告后自然\n        # 结束，退出码同为 0，因此本步骤按原样运行即可，不会让 PR 检查变红。\n        run: |\n          git fetch -q origin ${{ github.event.pull_request.base.sha }}\n          node scripts/check-bleed.mjs --base ${{ github.event.pull_request.base.sha }}\n      - name: A generated README row that lists nothing is not a submission"
+    },
+    {
+      "file": "scripts/check-site-health.mjs",
+      "from": "  actual = countLivePages(await fetchText(new URL('/catalog.json', live).href))",
+      "to": "  // 项目站：相对 live 解析（站点在 /awesome-dsh-mobile-plugins/ 下），根路径会指向域名根\n  actual = countLivePages(await fetchText(new URL('catalog.json', live).href))"
     }
   ],
   "_oursWorkflows说明": "完全由我们维护的工作流：上游也有同名文件，但我们的版本经过改写（例如 README 重生成改为开 PR），不能按上游取件。同步时从提交里剔除，也不计入「上游改动了这些工作流文件」的提醒。",
