@@ -1,0 +1,6 @@
+url: https://github.com/LvShu2009/dsh-magpie-forward
+name: LvShu2009/dsh-magpie-forward#Magpie 转发
+category: model
+description:
+  en: 'Fixed 127.0.0.1:3425 entry for your Magpie gateway; adds a Magpie settings tab with one-click local model import and official Magpie update checks/install, and auto-imports the Magpie provider.'
+  zh: 固定入口 127.0.0.1:3425 转发到 Magpie 网关；设置里新增 Magpie 标签页：本地模型一键导入、官方 Magpie 更新检查/一键更新；安装后自动导入 Magpie 供应商。
