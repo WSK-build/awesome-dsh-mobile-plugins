@@ -86,6 +86,11 @@
       "file": "scripts/check-site-health.mjs",
       "from": "  actual = countLivePages(await fetchText(new URL('/catalog.json', live).href))",
       "to": "  // 项目站：相对 live 解析（站点在 /awesome-dsh-mobile-plugins/ 下），根路径会指向域名根\n  actual = countLivePages(await fetchText(new URL('catalog.json', live).href))"
+    },
+    {
+      "file": "scripts/lib/market-index.mjs",
+      "from": "    title: { en: 'Awesome DSH Plugin', zh: 'Awesome DSH Plugin 插件精选' },\n    description: {\n      en: 'Community-curated DeepSeek Harness (dsh) plugins, from the wsk-build.github.io/awesome-dsh-mobile-plugins list.',\n      zh: '来自 wsk-build.github.io/awesome-dsh-mobile-plugins 的社区 DeepSeek Harness（dsh）插件精选。',\n    },",
+      "to": "    title: { en: 'awesome-dsh-mobile-plugins', zh: 'awesome-dsh-mobile-plugins 插件精选' },\n    description: {\n      en: 'Community-curated mobile-optimized plugins for DeepSeek Harness (dsh), from the wsk-build.github.io/awesome-dsh-mobile-plugins list.',\n      zh: '来自 wsk-build.github.io/awesome-dsh-mobile-plugins 的移动端 DeepSeek Harness（dsh）插件精选。',\n    },"
     }
   ],
   "_oursWorkflows说明": "完全由我们维护的工作流：上游也有同名文件，但我们的版本经过改写（例如 README 重生成改为开 PR），不能按上游取件。同步时从提交里剔除，也不计入「上游改动了这些工作流文件」的提醒。",

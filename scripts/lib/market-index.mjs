@@ -126,10 +126,10 @@ export function buildMarketIndex({ entries, npmMap, starsMap = {}, downloadsMap 
   const categories = categoryDeclarations(locales)
   const spec = {
     format: 1,
-    title: { en: 'Awesome DSH Plugin', zh: 'Awesome DSH Plugin 插件精选' },
+    title: { en: 'awesome-dsh-mobile-plugins', zh: 'awesome-dsh-mobile-plugins 插件精选' },
     description: {
-      en: 'Community-curated DeepSeek Harness (dsh) plugins, from the wsk-build.github.io/awesome-dsh-mobile-plugins list.',
-      zh: '来自 wsk-build.github.io/awesome-dsh-mobile-plugins 的社区 DeepSeek Harness（dsh）插件精选。',
+      en: 'Community-curated mobile-optimized plugins for DeepSeek Harness (dsh), from the wsk-build.github.io/awesome-dsh-mobile-plugins list.',
+      zh: '来自 wsk-build.github.io/awesome-dsh-mobile-plugins 的移动端 DeepSeek Harness（dsh）插件精选。',
     },
     metadata: { categories, sortKeys: SORT_KEYS },
     plugins: [],
