@@ -18,6 +18,7 @@ import COMMENTS from '../site/comments.mjs'
 import { CAT_IDS as ENTRY_CAT_IDS, readEntries } from './lib/entries.mjs'
 import { firstAddedDate } from './lib/added-dates.mjs'
 import { slugOf, termOf } from './lib/terms.mjs'
+import { buildMarketIndex } from './lib/market-index.mjs'
 
 const ORIGIN = 'https://wsk-build.github.io/awesome-dsh-mobile-plugins'
 // 仅主机名（https://wsk-build.github.io）。loc.urlPath / privacyPath / feed 本身
@@ -1075,6 +1076,42 @@ const registry = {
   }),
 }
 fs.writeFileSync('docs/plugins.json', JSON.stringify(registry, null, 1) + '\n')
+
+// 插件市场索引（dsh 0.2.1 起支持的市场源格式 1）：docs/index.json，npm 发布脚本
+// 会随 plugins.json 一起打进包里。只收录有 npm 包名、确切版本与发布时间的条目；
+// 校验用宿主同款解析器，单条不合格只丢该条，不影响其余。
+// 列表标题/描述里的品牌名沿用 market-index.mjs 自身的文案（同步来的上游文件）。
+const builtIndex = buildMarketIndex({ entries: readEntries(), npmMap, starsMap, downloadsMap, locales: LOCALES, origin: ORIGIN })
+if (builtIndex.index.plugins.length > 0) {
+  fs.writeFileSync('docs/index.json', JSON.stringify(builtIndex.index) + '\n')
+  console.log(`index.json: ${builtIndex.index.plugins.length} plugins` +
+    ` (skipped: ${builtIndex.skipped.noNpm} no npm, ${builtIndex.skipped.noVersion} no version,` +
+    ` ${builtIndex.skipped.noPublishTime} no publish time, ${builtIndex.skipped.refused} refused)`)
+} else {
+  console.log('index.json: skipped — no entry has an npm package, exact version and publish time')
+}
+
+// 站点目录：/catalog.json（每个 locale 一份），每个已渲染的插件详情页对应一条。
+// 站点自检 check-site-health.mjs 读线上 catalog.json 的 items 数，判断已部署的页面
+// 是否落后于 data/plugins（首页 HTML 只渲染窗口内的条目，不能用它来数）。
+for (const loc of LOCALES) {
+  const items = ordered.map((e) => ({
+    cat: e.cat,
+    tag: loc.categories[e.cat],
+    dl: e.downloads,
+    stars: e.stars,
+    added: e.added,
+    npm: e.npm ? 1 : 0,
+    name: shortName(e.name).toLowerCase(),
+    owner: e.owner,
+    short: shortName(e.name),
+    slug: e.slug,
+    desc: e.descs[loc.code] || '',
+    href: `${loc.urlPath}p/${e.slug}/`,
+  }))
+  fs.writeFileSync(loc.out.replace(/index\.html$/, 'catalog.json'), JSON.stringify({ items }) + '\n')
+  console.log(`catalog ${loc.code}: ${items.length} items`)
+}
 
 // Public README payload: /readmes.json — the markdown the detail pages render,
 // keyed by entry URL like the registry. Published so a storefront can build

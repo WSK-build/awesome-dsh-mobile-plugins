@@ -118,7 +118,8 @@ try {
 
 let actual
 try {
-  actual = countLivePages(await fetchText(new URL('/catalog.json', live).href))
+  // 项目站：相对 live 解析（站点在 /awesome-dsh-mobile-plugins/ 下），根路径会指向域名根
+  actual = countLivePages(await fetchText(new URL('catalog.json', live).href))
 } catch (err) {
   fail(
     `  what:  the live site's catalog.json could not be read — ${err.message}\n` +
