@@ -436,11 +436,20 @@ function applySort() {
   for (const li of [...items].sort(SORTS[sortBy] || SORTS.dl)) frag.appendChild(li);
   dex.appendChild(frag);
 }
+// Cache just the owner/repository labels. Keep literal matching for descriptions
+// and punctuation-only searches, including identifiers such as C++.
+function nameWords(value) {
+  return value.toLowerCase().replace(/^@/, '').replace(/[\s._/-]+/g, ' ').trim();
+}
+const repoNames = new Map(items.map(li => [li, nameWords(li.querySelector('h3 a').textContent)]));
 function applyFilter() {
+  const words = nameWords(query);
+  const phrase = words.includes(' ');
   let shown = 0;
   for (const li of items) {
     const hit = (activeCat === 'all' || li.dataset.cat === activeCat)
-      && (!query || li.textContent.toLowerCase().includes(query))
+      && (!query || li.textContent.toLowerCase().includes(query)
+        || (phrase && repoNames.get(li).includes(words)))
       && (!onlyNpm || 'npm' in li.dataset)
       && (!onlyNew || li.dataset.added >= cutoff);
     li.classList.toggle('hidden', !hit);
