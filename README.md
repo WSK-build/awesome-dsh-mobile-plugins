@@ -97,6 +97,7 @@ Grouped by category; every entry links to its own repository and shows its insta
 
 ### Tools & Capabilities
 
+- [beacon-ai-labs/dsh-explore](https://github.com/beacon-ai-labs/dsh-explore) - Browse interactive projects in the sidebar and draft a prompt with source credits for supported remixes.
 - [superdesigndev/treg](https://github.com/superdesigndev/treg) - Tool catalog for agents: search ~2,600 external endpoints (SEO and SERP, backlinks, social, people and company enrichment, ad libraries, scraping) by the task you want done, read each one's parameters and per-call price, then call it with the credential injected server-side. Ships the skill plus an MCP row that stays disabled until TREG_TOKEN is set.
 - [Tencent/WeKnora#dsh-weknora](https://github.com/Tencent/WeKnora/tree/main/packages/dsh-weknora) - Four read-only tools over a WeKnora knowledge base: list knowledge bases, hybrid passage search, reassemble one document's chunks in order, and WeKnora's own cited RAG or ReAct-agent answer with a resumable session id.
 
