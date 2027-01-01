@@ -91,6 +91,11 @@
       "file": "scripts/lib/market-index.mjs",
       "from": "    title: { en: 'Awesome DSH Plugin', zh: 'Awesome DSH Plugin 插件精选' },\n    description: {\n      en: 'Community-curated DeepSeek Harness (dsh) plugins, from the wsk-build.github.io/awesome-dsh-mobile-plugins list.',\n      zh: '来自 wsk-build.github.io/awesome-dsh-mobile-plugins 的社区 DeepSeek Harness（dsh）插件精选。',\n    },",
       "to": "    title: { en: 'awesome-dsh-mobile-plugins', zh: 'awesome-dsh-mobile-plugins 插件精选' },\n    description: {\n      en: 'Community-curated mobile-optimized plugins for DeepSeek Harness (dsh), from the wsk-build.github.io/awesome-dsh-mobile-plugins list.',\n      zh: '来自 wsk-build.github.io/awesome-dsh-mobile-plugins 的移动端 DeepSeek Harness（dsh）插件精选。',\n    },"
+    },
+    {
+      "file": ".github/workflows/pr-check.yml",
+      "from": "      - name: Build (locale parity, date derivation, templates)",
+      "to": "      - name: Catalog search tests\n        # 站点搜索的过滤逻辑内嵌在 site/template.html 里；该测试把这段代码抽到\n        # node:vm 中运行，覆盖带空格的仓库名、@ 标签、中文与筛选条件组合。\n        run: node --test scripts/catalog-search.test.mjs\n      - name: Build (locale parity, date derivation, templates)"
     }
   ],
   "_oursWorkflows说明": "完全由我们维护的工作流：上游也有同名文件，但我们的版本经过改写（例如 README 重生成改为开 PR），不能按上游取件。同步时从提交里剔除，也不计入「上游改动了这些工作流文件」的提醒。",
