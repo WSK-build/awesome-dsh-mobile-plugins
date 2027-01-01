@@ -258,6 +258,10 @@ jobs:
         # ETag for. The property they encode was measured against the live hosts
         # — four revisions of one PNG, four different ETags.
         run: node --test scripts/screenshot-bust.test.mjs
+      - name: Catalog search tests
+        # 站点搜索的过滤逻辑内嵌在 site/template.html 里；该测试把这段代码抽到
+        # node:vm 中运行，覆盖带空格的仓库名、@ 标签、中文与筛选条件组合。
+        run: node --test scripts/catalog-search.test.mjs
       - name: Build (locale parity, date derivation, templates)
         # probes are skipped on purpose: the build tolerates missing probe
         # data, and this keeps the check token-free and fork-safe.
